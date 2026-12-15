@@ -13,7 +13,8 @@ from network_utilities import get_degree_count_dictionary
 ####################
 
 def show_graph(G: nx.Graph) -> None:
-    node_positions: dict[int, tuple[float, float]] = nx.nx_pydot.graphviz_layout(
+    node_positions: dict[int, tuple[float, float]] = \
+        nx.nx_pydot.graphviz_layout(
         G, prog="neato"
     )
     title: str = "My graph"
@@ -165,3 +166,24 @@ def show_degree_distribution(G: nx.Graph) -> None:
         [float(key) for key in degree_dict.keys()],
         [float(value) for value in degree_dict.values()],
     )
+
+
+def plot_degree_distribution_on_loglog(G: nx.Graph) -> None:
+    """Plot degree counts on log-log axes for a connected graph.
+
+    The graph must be nonempty and have no zero-degree vertices.
+    """
+    if len(G) == 0 or not nx.is_connected(G):
+        raise ValueError("The graph must be nonempty and connected.")
+
+    degree_count = get_degree_count_dictionary(G)
+    if 0 in degree_count:
+        raise ValueError("The graph must not contain zero-degree vertices.")
+
+    degrees = sorted(degree_count)
+    _, ax = plt.subplots()
+    ax.set_xlabel("Node degree")
+    ax.set_ylabel("Number of nodes")
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    ax.bar(degrees, [degree_count[degree] for degree in degrees])
