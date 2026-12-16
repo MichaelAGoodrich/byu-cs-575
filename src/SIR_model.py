@@ -64,15 +64,15 @@ class SIR_simulation:
     #################################
     ## Functions used in SIR Model ##
     #################################
-    def f(self,s,i,r) -> float: 
+    def f(self, s: float, i: float, r: float) -> float:
         # From dS/dt equation
         return -self.beta * i * s /self.N 
-    def g(self,s,i,r) -> float: 
+    def g(self, s: float, i: float, _r: float) -> float:
         # From dI/dt equation
-        return self.beta * i * s /self.N - self.gamma*i
-    def h(self,s,i,r) -> float: 
+        return self.beta * i * s / self.N - self.gamma * i
+    def h(self, s: float, i: float, r: float) -> float:
         # From dR/dt equation
-        return self.gamma*i
+        return self.gamma * i
     
     ## Plotting functions ##
     def show_plot(self) -> None:
